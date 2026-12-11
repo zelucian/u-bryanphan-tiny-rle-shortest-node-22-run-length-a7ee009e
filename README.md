@@ -57,6 +57,17 @@ short back-references and beats the raw-shortest formulation.
    letters, a 10000-letter run (`10000Z`), an id containing `in`, 100 random
    lines, and five 10000-char lines — all pass.
 
+## Edge cases verified
+
+The final 205-byte version was checked against a reference implementation on:
+the sample (`AAABBC`/`K`/`ZZZZZZZZZZ` → `3A2B1C`/`1K`/`10Z`); a single letter
+(`A` → `1A`); alternating letters, where every run has length 1 and each letter
+is emitted with its own count; a 10000-letter run (`10000Z`), confirming
+multi-digit counts are not truncated; an input id containing `in`, confirming
+only the trailing `.in` suffix is rewritten to `.out`; `T=100` with 100 random
+lines; and five 10000-char lines. Newlines pass through untouched, so line
+structure is preserved exactly. All cases pass.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
